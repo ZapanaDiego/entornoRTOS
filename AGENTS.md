@@ -1,7 +1,7 @@
 # AGENTS.md — Entorno RTOS C + ensamblador
 
 > **Estado:** vivo. Leer al iniciar. Actualizar al cerrar cada turno.
-> **Última actualización:** 2026-11-17 · Codex
+> **Última actualización:** 2026-11-30 · Muse Spark (ritmi.md + primer push a GitHub)
 > **Documento maestro del repositorio:** `../AGENTS.md`.
 > **Este archivo es el contrato local de `entornoRTOS/`.**
 
@@ -9,7 +9,11 @@
 
 Los cambios de código, pruebas, datos y documentación se registran en §10–§12 y en el AGENTS.md de la raíz del proyecto. Las entradas anteriores describen la versión que se verificó en cada fecha.
 
-## 1. Estado al 2026-11-17
+## 1. Estado al 2026-11-30
+
+- 2026-11-30: creado `ritmi.md` (qué se hace + vínculo con `../investigacion/main.tex` RQ1–RQ3 y flujo CSV→docs/rtos). Repo inicializado y pusheado a `git@github.com:ZapanaDiego/entornoRTOS.git` rama `main` (commit 6a5450d, 294 archivos). Sin cambios de lógica del simulador. Próximo hito: revisión humana; sin pruebas locales pendientes.
+
+## 1. Estado al 2026-11-17 (histórico)
 
 - Revisión cerrada: horizonte y paso configurables; valor base 2 s/50 µs. Cortes anticipados y registro de 2509 eventos hasta 8 s verificados. 104 pares de sensibilidad sin cambio de desenlace; 30 corridas de paso, diferencias de espera hasta 49 µs en fases desplazadas. `make clean robustez` reproduce todo. El ZIP final se ejecutó en extracción limpia; CSV y derivados idénticos. Próximo hito: revisión humana; no quedan pruebas locales pendientes del plan.
 
@@ -37,6 +41,8 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 | Ruta | Tipo | Propósito | Estado |
 | :--- | :--- | :--- | :--- |
 | `AGENTS.md` | Documento | Contrato local | Activo |
+| `ritmi.md` | Documento | Resumen RITMI: qué se hace + vínculo con investigacion/main.tex | Activo |
+| `.git/` + `origin/main` | Git | Repo ZapanaDiego/entornoRTOS, rama main, primer push 2026-11-30 | Activo |
 | `README.md` | Documento | Build, run, escenarios, visualizador, límites y enlace al reporte | Completo |
 | `Makefile` | Build | Compilar, testear, ejecutar, visualizar | Completo |
 | `.gitignore` | Git | Excluir binarios y datos generados | Activo |
@@ -69,6 +75,7 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 
 ## 11. Bitácora
 
+| 2026-11-30 | Muse Spark | `ritmi.md`, `.gitignore`, `.git/` | Creación de ritmi.md, init, primer commit (294 archivos) y push a `origin/main` | `git push -u origin main` OK; status limpio |
 | 2026-11-17 | Codex | Configuración, reloj, registro, CLI, extractor, generador, robustez, CSV y documentación | Implementadas I06–I14 del plan autorizado: duración/paso, corte exacto, registro dinámico y contrastes | make clean robustez PASS; extracción limpia del ZIP PASS; datos base intactos, 2509 eventos completos, 104 pares y 30 corridas de paso. |
 
 **2026-11-16 · Codex.** Se instrumentó la ruta de escritura y se distinguió la cancelación del trabajo frente al inicio del siguiente. Se introdujeron parámetros de fase, carga y costos, se verificó el límite y se generaron datos y figuras desde la traza. GCC y Clang: misma evidencia numérica, pruebas y validador correctos. UBSan sin errores en pruebas y experimentos. Diez mutaciones detectadas.
@@ -86,6 +93,8 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 - [x] Registro largo completo; errores de memoria explícitos.
 - [x] Horizontes 2/4/8 s y pasos 50/10/1 µs; límites medidos documentados.
 - [x] Paquete final reproducido y comparado en extracción limpia.
+- [x] `ritmi.md` creado (estado + vínculo con investigacion/main.tex RQ1–RQ3).
+- [x] Repo GitHub `ZapanaDiego/entornoRTOS` en `main`, primer push OK.
 
 - [x] Línea base anterior reproducida en copia limpia.
 - [x] Ruta de escritura con mutex y eventos por trabajo.
