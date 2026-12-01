@@ -148,6 +148,20 @@ def main():
                        ("barrido_v2.csv", sweep), ("sensibilidad.csv", sensitivity),
                        ("limite_plazo.csv", boundary)):
         write_csv(name, data)
+    print("=== Resumen de resultados ordenados por escenario (S0 -> S1 -> S2 -> S3) ===")
+    labels = {
+        "S0": "Linea base (carga baja 5 ms, PIP off, mutex compartido)",
+        "S1": "Fallo (carga alta 150 ms, PIP off, mutex compartido)",
+        "S2": "Correccion (carga alta 150 ms, PIP on, mutex compartido)",
+        "S3": "Control (carga alta 150 ms, PIP off, mutex separados)",
+    }
+    for row in sorted(baseline, key=lambda r: ("S0", "S1", "S2", "S3").index(r["scenario"])):
+        sc = row["scenario"]
+        wait_str = (f">={row['wait_lower_us']/1000:.1f} ms (censurada)"
+                    if row["wait_lower_us"] else f"{row['max_wait_us']/1000:.1f} ms")
+        print(f"  [{sc}] {labels[sc]}: completados={row['completed']}/15, "
+              f"incumplimientos={row['misses']}, espera_max={wait_str}, "
+              f"respuesta_max={row['max_response_us']/1000:.1f} ms")
     print(f"PASS: {len(jobs)} trabajos, {len(sweep)} corridas del barrido, "
           f"{len(sensitivity)} corridas de sensibilidad")
 

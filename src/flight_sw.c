@@ -56,7 +56,8 @@ void bc_sched(void) { // Watchdog + reloj 1553, prio 1 (máxima real)
         if (!bc_dist_done) { // Si el job anterior SIGUE pendiente → plazo perdido
             flight_deadline_misses++; // Cuenta un MISS
             trace_event("MISS", rtos_current(), "bc_dist"); // Traza el incumplimiento
-            rtos_reset(); // WATCHDOG: invalida mutex, libera bloqueados, cuenta reset
+            /* WATCHDOG: invalida mutex, libera bloqueados, cuenta reset (S1) */
+            rtos_reset();
             bc_dist_done = 1; // Marca recuperado para no contar doble
         } // Fin si hubo incumplimiento (típico 3 veces en S1)
 

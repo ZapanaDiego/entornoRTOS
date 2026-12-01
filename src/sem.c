@@ -140,8 +140,9 @@ int sem_take(sem_t *sem, uint64_t timeout_us) { // Pide recurso (VÍA RÁPIDA o 
     if (block_current(sem, timeout_us) != 0) { // MUTEX ocupado por otra: bloquea (bc_dist en S1/S2)
         return -1; // Error al encolar
     } // Fin bloqueo mutex
-    if (sem->pip) { // SOLO S2: herencia activa
-        sem_update_priority(sem->owner); // Sube al dueño (asi_met 7→3)
+    /* SOLO S2: si pip==1 activa herencia de prioridad y sube al dueño (asi_met 7->3) */
+    if (sem->pip) {
+        sem_update_priority(sem->owner);
         trace_event("INHERIT", sem->owner, "%s", sem->name); // Traza INHERIT (firma de S2)
     } // Fin si pip (en S1 no hace nada → inversión no acotada)
     rtos_schedule(); // Cede; volverá cuando le den el mutex o haya RESET

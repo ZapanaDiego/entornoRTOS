@@ -11,7 +11,8 @@ Los cambios de código, pruebas, datos y documentación se registran en §10–�
 
 ## 1. Estado al 2026-12-01
 
-- 2026-12-01: comentado línea por línea todo `include/*.h`, `src/*.c`, `src/switch.S` y `tests/test_*.c` con cabecera S0–S3 + comentario por línea. Sin cambios de lógica. `make clean && make` OK sin warnings; `make test` PASS con firmas S0 0/17/0, S1 3/125/3, S2 0/5/0, S3 0/3/0, bus 15, contexto y determinismo. Tres fixes de comentarios que rompían `-Werror` (barra tras `\` en macro, `/*` anidado, `//` terminada en `\`). Próximo hito: commit + push.
+- 2026-12-01: visualización de resultados ordenada explícitamente por `S0 -> S1 -> S2 -> S3` con etiquetas descriptivas en `src/main.c` (`--scenario all` e individuales), `tests/test_signatures.c` y `tests/experimentos.py`, conservando intactos los hashes de todos los CSV y trazas.
+- 2026-12-01: comentado línea por línea todo `include/*.h`, `src/*.c`, `src/switch.S` y `tests/test_*.c` con cabecera S0–S3 + comentario por línea. Sin cambios de lógica. `make clean && make` OK sin warnings; `make test` PASS con firmas S0 0/17/0, S1 3/125/3, S2 0/5/0, S3 0/3/0, bus 15, contexto y determinismo. `validate_traces.py` PASS (4/4).
 
 ## 1. Estado al 2026-11-30
 
@@ -79,6 +80,7 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 
 ## 11. Bitácora
 
+| 2026-12-01 | Gemini 4 Argon | `src/main.c`, `tests/test_signatures.c`, `tests/experimentos.py`, `src/flight_sw.c`, `src/sem.c`, `src/switch.S` | Resultados ordenados y etiquetados por `S0 -> S1 -> S2 -> S3` (`--scenario all`, tests y resumen de experimentos) sin alterar hashes de CSV/trazas | `make test` PASS; `validate_traces.py` PASS; `experimentos.py` PASS; CSV intactos |
 | 2026-12-01 | Muse Spark | `include/*.h`, `src/*.c`, `src/switch.S`, `tests/test_*.c` | Comentado línea por línea + cabecera S0–S3 en cada archivo, sin tocar lógica | `make clean && make` OK; `make test` PASS S0–S3, bus, contexto, determinismo |
 | 2026-11-30 | Muse Spark | `ritmi.md`, `.gitignore`, `.git/` | Creación de ritmi.md, init, primer commit (294 archivos) y push a `origin/main` | `git push -u origin main` OK; status limpio |
 | 2026-11-17 | Codex | Configuración, reloj, registro, CLI, extractor, generador, robustez, CSV y documentación | Implementadas I06–I14 del plan autorizado: duración/paso, corte exacto, registro dinámico y contrastes | make clean robustez PASS; extracción limpia del ZIP PASS; datos base intactos, 2509 eventos completos, 104 pares y 30 corridas de paso. |
@@ -101,6 +103,7 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 - [x] `ritmi.md` creado (estado + vínculo con investigacion/main.tex RQ1–RQ3).
 - [x] Repo GitHub `ZapanaDiego/entornoRTOS` en `main`, primer push OK.
 - [x] Comentado línea por línea `include/`, `src/` y `tests/test_*.c` con cabecera S0–S3 (2026-12-01).
+- [x] Salida de resultados ordenada y etiquetada por `S0 -> S1 -> S2 -> S3` (2026-12-01).
 
 - [x] Línea base anterior reproducida en copia limpia.
 - [x] Ruta de escritura con mutex y eventos por trabajo.

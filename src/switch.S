@@ -26,8 +26,9 @@ rtos_switch: # Entrada: rdi=*old_sp, rsi=new_sp (ABI System V)
     popq %r13 # Restaura r13
     popq %r12 # Restaura r12
     popq %rbx # Restaura rbx
-    popq %rbp # Restaura rbp
-    ret # Salta a task_trampoline (1ª vez) o al punto de cesión
+    # Restaura rbp y salta a task_trampoline (1ª vez) o al punto de cesión
+    popq %rbp
+    ret
 
     .size rtos_switch, .-rtos_switch # Tamaño para depurador/objdump
 
