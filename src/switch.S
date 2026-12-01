@@ -1,36 +1,34 @@
 /*
- * Cambio de contexto para x86-64 System V AMD64.
+ * switch.S — Cambio de contexto x86-64 System V (común S0–S3).
  *
- * void rtos_switch(void **old_sp, void *new_sp);
- *
- * Guarda los registros callee-saved de la tarea actual, almacena su
- * stack pointer en *old_sp y carga el stack pointer de la tarea destino.
- * Al final, `ret` continúa en la función donde la tarea destino quedó
- * suspendida, o en task_trampoline si es su primera ejecución.
+ * Qué hace rtos_switch(old_sp, new_sp): guarda rbp/rbx/r12-r15 de la
+ * tarea actual en su pila, guarda rsp en *old_sp, carga rsp=new_sp,
+ * restaura registros de la destino y hace ret. Si es primera vez,
+ * ret salta a task_trampoline; si no, vuelve donde se cedió.
+ * S0–S3 usan el mismo switch; no distingue escenarios.
  */
+    .text # Sección de código
+    .globl rtos_switch # Hace visible el símbolo al linker/C
+    .type rtos_switch, @function # Marca como función para objdump
+rtos_switch: # Entrada: rdi=*old_sp, rsi=new_sp (ABI System V)
+    pushq %rbp # Guarda rbp callee-saved en pila actual
+    pushq %rbx # Guarda rbx
+    pushq %r12 # Guarda r12
+    pushq %r13 # Guarda r13
+    pushq %r14 # Guarda r14
+    pushq %r15 # Guarda r15 (6 pushes = 48 B, mantiene layout de task_stack_init)
 
-    .text
-    .globl rtos_switch
-    .type rtos_switch, @function
-rtos_switch:
-    pushq %rbp
-    pushq %rbx
-    pushq %r12
-    pushq %r13
-    pushq %r14
-    pushq %r15
+    movq %rsp, (%rdi) # *old_sp = rsp actual (salva pila de la saliente)
+    movq %rsi, %rsp # rsp = pila de la entrante (conmuta)
 
-    movq %rsp, (%rdi)
-    movq %rsi, %rsp
+    popq %r15 # Restaura r15 de la entrante
+    popq %r14 # Restaura r14
+    popq %r13 # Restaura r13
+    popq %r12 # Restaura r12
+    popq %rbx # Restaura rbx
+    popq %rbp # Restaura rbp
+    ret # Salta a task_trampoline (1ª vez) o al punto de cesión
 
-    popq %r15
-    popq %r14
-    popq %r13
-    popq %r12
-    popq %rbx
-    popq %rbp
-    ret
+    .size rtos_switch, .-rtos_switch # Tamaño para depurador/objdump
 
-    .size rtos_switch, .-rtos_switch
-
-    .section .note.GNU-stack,"",@progbits
+    .section .note.GNU-stack,"",@progbits # Marca pila no ejecutable (seguridad)

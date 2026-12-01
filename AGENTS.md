@@ -1,13 +1,17 @@
 # AGENTS.md — Entorno RTOS C + ensamblador
 
 > **Estado:** vivo. Leer al iniciar. Actualizar al cerrar cada turno.
-> **Última actualización:** 2026-11-30 · Muse Spark (ritmi.md + primer push a GitHub)
+> **Última actualización:** 2026-12-01 · Muse Spark (comentado línea por línea S0–S3)
 > **Documento maestro del repositorio:** `../AGENTS.md`.
 > **Este archivo es el contrato local de `entornoRTOS/`.**
 
 ## 0. Registro local
 
 Los cambios de código, pruebas, datos y documentación se registran en §10–§12 y en el AGENTS.md de la raíz del proyecto. Las entradas anteriores describen la versión que se verificó en cada fecha.
+
+## 1. Estado al 2026-12-01
+
+- 2026-12-01: comentado línea por línea todo `include/*.h`, `src/*.c`, `src/switch.S` y `tests/test_*.c` con cabecera S0–S3 + comentario por línea. Sin cambios de lógica. `make clean && make` OK sin warnings; `make test` PASS con firmas S0 0/17/0, S1 3/125/3, S2 0/5/0, S3 0/3/0, bus 15, contexto y determinismo. Tres fixes de comentarios que rompían `-Werror` (barra tras `\` en macro, `/*` anidado, `//` terminada en `\`). Próximo hito: commit + push.
 
 ## 1. Estado al 2026-11-30
 
@@ -75,6 +79,7 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 
 ## 11. Bitácora
 
+| 2026-12-01 | Muse Spark | `include/*.h`, `src/*.c`, `src/switch.S`, `tests/test_*.c` | Comentado línea por línea + cabecera S0–S3 en cada archivo, sin tocar lógica | `make clean && make` OK; `make test` PASS S0–S3, bus, contexto, determinismo |
 | 2026-11-30 | Muse Spark | `ritmi.md`, `.gitignore`, `.git/` | Creación de ritmi.md, init, primer commit (294 archivos) y push a `origin/main` | `git push -u origin main` OK; status limpio |
 | 2026-11-17 | Codex | Configuración, reloj, registro, CLI, extractor, generador, robustez, CSV y documentación | Implementadas I06–I14 del plan autorizado: duración/paso, corte exacto, registro dinámico y contrastes | make clean robustez PASS; extracción limpia del ZIP PASS; datos base intactos, 2509 eventos completos, 104 pares y 30 corridas de paso. |
 
@@ -95,6 +100,7 @@ Vigentes al 2026-11-16: Makefile (objetivo evidence), include/{config,flight_sw,
 - [x] Paquete final reproducido y comparado en extracción limpia.
 - [x] `ritmi.md` creado (estado + vínculo con investigacion/main.tex RQ1–RQ3).
 - [x] Repo GitHub `ZapanaDiego/entornoRTOS` en `main`, primer push OK.
+- [x] Comentado línea por línea `include/`, `src/` y `tests/test_*.c` con cabecera S0–S3 (2026-12-01).
 
 - [x] Línea base anterior reproducida en copia limpia.
 - [x] Ruta de escritura con mutex y eventos por trabajo.
