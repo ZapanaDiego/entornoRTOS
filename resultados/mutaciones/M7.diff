@@ -1,0 +1,11 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/rtos.c	2026-11-02 11:15:08.775654290 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M7/src/rtos.c	2026-11-16 19:22:53.910818876 -0500
+@@ -31,7 +31,7 @@
+             continue;
+         }
+         if (best == NULL ||
+-            t->effective_priority < best->effective_priority ||
++            t->effective_priority > best->effective_priority ||
+             (t->effective_priority == best->effective_priority && t->id < best->id)) {
+             best = t;
+         }

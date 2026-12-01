@@ -1,0 +1,5 @@
+S0: PASS (470 eventos)
+S1: PASS (562 eventos)
+S2: FAIL - asi_met no recupera su prioridad base tras liberar
+S3: PASS (565 eventos)
+validate_traces: FAIL

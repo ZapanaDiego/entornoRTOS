@@ -1,0 +1,5 @@
+S0: FAIL - el último evento no es END
+S1: FAIL - el último evento no es END
+S2: FAIL - el último evento no es END
+S3: FAIL - el último evento no es END
+validate_traces: FAIL

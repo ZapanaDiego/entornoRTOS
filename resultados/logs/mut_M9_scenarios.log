@@ -1,0 +1,3 @@
+mkdir -p out
+./entornoRTOS --scenario s0 --out out/s0_pip_off.txt
+make: *** [Makefile:54: all-scenarios] Segmentation fault (core dumped)

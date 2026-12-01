@@ -1,0 +1,10 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/flight_sw.c	2026-11-16 19:20:48.775842080 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M5/src/flight_sw.c	2026-11-16 19:22:52.463840184 -0500
+@@ -47,7 +47,6 @@
+         if (!bc_dist_done) {
+             flight_deadline_misses++;
+             trace_event("MISS", rtos_current(), "bc_dist");
+-            rtos_reset();
+             bc_dist_done = 1;
+         }
+ 

@@ -1,0 +1,3 @@
+scenario,corridas,configuraciones,corridas_con_fallo,configuraciones_con_fallo
+S1,61,52,26,20
+S2,61,52,0,0

@@ -1,0 +1,11 @@
+id,descripcion,archivo,build,test,scenarios,validate,caught,nota
+M1,S1 con PIP encendido,src/scenario.c,0,2,0,1,1,make test
+M2,S2 con PIP apagado,src/scenario.c,0,2,0,1,1,make test
+M3,S3 con mutex compartido,src/scenario.c,0,2,0,1,1,make test
+M4,med_3 alta reducida a 5 ms,include/config.h,0,2,0,1,1,make test
+M5,watchdog sin rtos_reset,src/flight_sw.c,0,2,0,1,1,make test
+M6,sem_take ignora PIP,src/sem.c,0,2,0,1,1,make test
+M7,pick_next invertido,src/rtos.c,0,2,0,1,1,make test
+M8,cycle_count no incrementa,src/bus1553.c,0,2,0,1,1,make test
+M9,switch.S corrompe el retorno,src/switch.S,0,2,2,1,1,make test
+M10,trace_summary falsea resets,src/trace.c,0,0,0,1,1,validador de trazas

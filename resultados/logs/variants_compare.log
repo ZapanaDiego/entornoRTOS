@@ -1,0 +1,24 @@
+order:
+  s0: identical
+  s1: identical
+  s2: identical
+  s3: identical
+host_load:
+  run 1: identical
+  run 2: identical
+  run 3: identical
+clang:
+  s0: identical
+  s1: identical
+  s2: identical
+  s3: identical
+O0:
+  s0: identical
+  s1: identical
+  s2: identical
+  s3: identical
+O3:
+  s0: identical
+  s1: identical
+  s2: identical
+  s3: identical

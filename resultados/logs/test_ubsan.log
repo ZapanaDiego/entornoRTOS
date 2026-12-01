@@ -1,0 +1,22 @@
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o tests/test_signatures.o tests/test_signatures.c
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -o test_signatures src/rtos.o src/sem.o src/pipe.o src/bus1553.o src/flight_sw.o src/trace.o src/scenario.o src/switch.o tests/test_signatures.o -fsanitize=undefined
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o tests/test_context.o tests/test_context.c
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -o test_context src/rtos.o src/sem.o src/pipe.o src/bus1553.o src/flight_sw.o src/trace.o src/scenario.o src/switch.o tests/test_context.o -fsanitize=undefined
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o tests/test_bus.o tests/test_bus.c
+cc -std=c11 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -o test_bus src/rtos.o src/sem.o src/pipe.o src/bus1553.o src/flight_sw.o src/trace.o src/scenario.o src/switch.o tests/test_bus.o -fsanitize=undefined
+mkdir -p out
+objdump -d -Mintel entornoRTOS > out/disasm.txt
+./test_signatures
+S0: resets=0 max_block_ms=17.000 misses=0
+S1: resets=3 max_block_ms=125.000 misses=3
+S2: resets=0 max_block_ms=5.000 misses=0
+S3: resets=0 max_block_ms=3.000 misses=0
+PASS
+./test_bus
+bus: cycles=15 (esperado 15)
+PASS
+./test_context
+context: a=5 b=5 bad_stacks=0
+PASS
+./tests/test_determinism.sh
+determinism: PASS

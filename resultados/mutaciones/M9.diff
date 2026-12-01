@@ -1,0 +1,10 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/switch.S	2026-11-02 11:14:51.642305548 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M9/src/switch.S	2026-11-16 19:22:55.547458819 -0500
+@@ -29,6 +29,7 @@
+     popq %r12
+     popq %rbx
+     popq %rbp
++    addq $8, %rsp
+     ret
+ 
+     .size rtos_switch, .-rtos_switch

@@ -1,0 +1,5 @@
+S0: events=470 resets=0 block=17 sources=18 asm=778 disasm=195626 PASS
+S1: events=562 resets=3 block=125 sources=18 asm=778 disasm=195626 PASS
+S2: events=577 resets=0 block=5 sources=18 asm=778 disasm=195626 PASS
+S3: events=565 resets=0 block=3 sources=18 asm=778 disasm=195626 PASS
+viewer_node: PASS

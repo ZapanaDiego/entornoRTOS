@@ -1,0 +1,14 @@
+./test_signatures
+S0: resets=0 max_block_ms=17.000 misses=0
+S1: resets=3 max_block_ms=125.000 misses=3
+S2: resets=0 max_block_ms=5.000 misses=0
+S3: resets=0 max_block_ms=3.000 misses=0
+PASS
+./test_bus
+bus: cycles=15 (esperado 15)
+PASS
+./test_context
+context: a=5 b=5 bad_stacks=0
+PASS
+./tests/test_determinism.sh
+determinism: PASS

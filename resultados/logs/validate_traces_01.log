@@ -1,0 +1,5 @@
+S0: PASS (470 eventos)
+S1: FAIL - tiempos de WAIT inesperados: [0, 130100, 255100]
+S2: FAIL - S2 debe tener 4 UNLOCK de asi_met
+S3: PASS (565 eventos)
+validate_traces: FAIL

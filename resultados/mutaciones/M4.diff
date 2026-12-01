@@ -1,0 +1,11 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/include/config.h	2026-11-16 19:20:48.775069253 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M4/include/config.h	2026-11-16 19:22:51.742220039 -0500
+@@ -30,7 +30,7 @@
+ #define MED2_PERIOD_US 25000ULL
+ #define MED2_WCET_US 4000ULL
+ #define MED3_PERIOD_US 500000ULL
+-#define MED3_WCET_HIGH_US 150000ULL
++#define MED3_WCET_HIGH_US 5000ULL
+ #define MED3_WCET_LOW_US 5000ULL
+ 
+ typedef enum {

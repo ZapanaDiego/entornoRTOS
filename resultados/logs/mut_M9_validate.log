@@ -1,0 +1,5 @@
+S0: FAIL - error inesperado: [Errno 2] No such file or directory: '/tmp/entornoRTOS-mutaciones.TZFMKb/M9/out/s0_data.js'
+S1: FAIL - error inesperado: [Errno 2] No such file or directory: '/tmp/entornoRTOS-mutaciones.TZFMKb/M9/out/s1_data.js'
+S2: FAIL - error inesperado: [Errno 2] No such file or directory: '/tmp/entornoRTOS-mutaciones.TZFMKb/M9/out/s2_data.js'
+S3: FAIL - error inesperado: [Errno 2] No such file or directory: '/tmp/entornoRTOS-mutaciones.TZFMKb/M9/out/s3_data.js'
+validate_traces: FAIL

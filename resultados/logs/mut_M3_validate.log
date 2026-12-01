@@ -1,0 +1,5 @@
+S0: PASS (545 eventos)
+S1: PASS (631 eventos)
+S2: PASS (652 eventos)
+S3: FAIL - bandera shared incoherente
+validate_traces: FAIL

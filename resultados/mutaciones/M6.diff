@@ -1,0 +1,11 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/sem.c	2026-11-02 11:17:24.347501841 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M6/src/sem.c	2026-11-16 19:22:53.137676939 -0500
+@@ -131,7 +131,7 @@
+     if (block_current(sem, timeout_us) != 0) {
+         return -1;
+     }
+-    if (sem->pip) {
++    if (0) {
+         sem_update_priority(sem->owner);
+         trace_event("INHERIT", sem->owner, "%s", sem->name);
+     }

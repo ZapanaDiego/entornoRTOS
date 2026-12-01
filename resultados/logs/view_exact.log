@@ -1,0 +1,20 @@
+mkdir -p out
+./entornoRTOS --scenario s0 --out out/s0_pip_off.txt
+scenario=S0 pip=0 shared=1
+resets=0 deadline_misses=0 max_block_ms=17.000
+OK
+./entornoRTOS --scenario s1 --out out/s1_pip_off.txt
+scenario=S1 pip=0 shared=1
+resets=3 deadline_misses=3 max_block_ms=125.000
+WATCHDOG: RESET
+./entornoRTOS --scenario s2 --out out/s2_pip_on.txt
+scenario=S2 pip=1 shared=1
+resets=0 deadline_misses=0 max_block_ms=5.000
+OK
+./entornoRTOS --scenario s3 --out out/s3_control.txt
+scenario=S3 pip=0 shared=0
+resets=0 deadline_misses=0 max_block_ms=3.000
+OK
+mkdir -p out
+cp viewer/viewer.html out/viewer.html
+Abre out/viewer.html en el navegador.

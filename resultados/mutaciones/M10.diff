@@ -1,0 +1,11 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/trace.c	2026-11-16 19:20:48.776133453 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M10/src/trace.c	2026-11-16 19:22:56.329347830 -0500
+@@ -234,7 +234,7 @@
+ }
+ 
+ void trace_summary(int resets, uint64_t max_block_us, int deadline_misses) {
+-    summary_resets = resets;
++    summary_resets = 0;
+     summary_max_block_us = max_block_us;
+     summary_misses = deadline_misses;
+     if (!trace_out) {

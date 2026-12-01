@@ -1,0 +1,21 @@
+File 'src/rtos.c'
+Líneas ejecutadas:92.94% de 170
+Se crea 'rtos.c.gcov'
+
+File 'src/sem.c'
+Líneas ejecutadas:82.53% de 166
+Se crea 'sem.c.gcov'
+
+File 'src/pipe.c'
+Líneas ejecutadas:88.89% de 63
+Se crea 'pipe.c.gcov'
+
+File 'src/flight_sw.c'
+Líneas ejecutadas:94.37% de 71
+Se crea 'flight_sw.c.gcov'
+
+File 'src/bus1553.c'
+Líneas ejecutadas:93.75% de 16
+Se crea 'bus1553.c.gcov'
+
+Líneas ejecutadas:89.09% de 486

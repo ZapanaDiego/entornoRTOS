@@ -1,0 +1,5 @@
+S0: PASS (545 eventos)
+S1: FAIL - resumen del visor inesperado: {'resets': 0, 'max_block_ms': 17.0, 'deadline_misses': 0}
+S2: PASS (548 eventos)
+S3: PASS (536 eventos)
+validate_traces: FAIL

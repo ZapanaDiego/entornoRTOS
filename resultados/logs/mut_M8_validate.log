@@ -1,0 +1,5 @@
+S0: FAIL - el bus no llega a 15 ciclos
+S1: FAIL - el bus no llega a 15 ciclos
+S2: FAIL - el bus no llega a 15 ciclos
+S3: FAIL - el bus no llega a 15 ciclos
+validate_traces: FAIL

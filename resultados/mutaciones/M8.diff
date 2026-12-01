@@ -1,0 +1,11 @@
+--- /home/diego/Documentos/SistemasOperativos/investigacion/entornoRTOS/src/bus1553.c	2026-11-02 11:15:22.028633674 -0500
++++ /tmp/entornoRTOS-mutaciones.TZFMKb/M8/src/bus1553.c	2026-11-16 19:22:54.770275171 -0500
+@@ -12,7 +12,7 @@
+ }
+ 
+ void bus1553_cycle(void) {
+-    cycle_count++;
++    cycle_count += 0;
+     if (bus_sem) {
+         sem_give(bus_sem);
+     }

@@ -1,0 +1,20 @@
+bloque,prueba,casos,resultado,evidencia
+Compilación,make limpio con GCC,1,PASS,logs/build_final.log
+Compilación,Sin ucontext,1,PASS,logs/build_gcc.log
+Pruebas,make test (3 corridas),3,3/3 PASS,logs/test_exact_00..02.summary
+Pruebas,make test final,1,PASS,logs/test_final.log
+Pruebas,test_signatures exacto,1,PASS,logs/test_exact.log
+Escenarios,S0-S3,4,4/4 PASS,out/s0..s3
+Determinismo,10 ejecuciones por escenario,40,40/40 idénticos,hashes/*_run*.js
+Determinismo,Orden invertido,4,4/4 idénticos,logs/variants_compare.log
+Determinismo,Carga del host,3,3/3 idénticos,logs/variants_compare.log
+Portabilidad,GCC vs Clang,4,4/4 trazas idénticas,logs/variants_compare.log
+Portabilidad,-O0 vs -O3,8,8/8 trazas idénticas,logs/variants_compare.log
+Mutaciones,M1-M10,10,10/10 detectadas,mutaciones/mutaciones.csv
+Barrido,med_3 5-150 ms,9,S1 umbral 75-100 ms; S2 estable,barrido_med3.csv
+Trazas,validate_traces.py,4,4/4 PASS,logs/validate_traces_final.log
+Visor,Node SCENARIOS,4,4/4 PASS,logs/viewer_node.log
+Visor,Firefox headless S1/S2,2,2/2 capturas,viewer_s1.png / viewer_s2.png
+Cobertura,gcov,5 archivos,89.09% líneas,logs/coverage_summary.log
+UBSan,make test con UBSan,1,PASS,logs/test_ubsan.log
+Baseline,Hashes de trazas y datos,8,8/8 coinciden,hashes/baseline_*.sha256

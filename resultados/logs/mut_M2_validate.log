@@ -1,0 +1,5 @@
+S0: PASS (545 eventos)
+S1: PASS (631 eventos)
+S2: FAIL - bandera PIP incoherente
+S3: PASS (640 eventos)
+validate_traces: FAIL

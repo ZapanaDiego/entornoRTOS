@@ -1,0 +1,3 @@
+rm -f src/rtos.o src/sem.o src/pipe.o src/bus1553.o src/flight_sw.o src/trace.o src/scenario.o src/switch.o src/main.o tests/test_signatures.o tests/test_context.o tests/test_bus.o \
+	entornoRTOS test_signatures test_context test_bus out/disasm.txt out/viewer.html \
+	out/s0_data.js out/s1_data.js out/s2_data.js out/s3_data.js

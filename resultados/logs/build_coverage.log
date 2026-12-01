@@ -1,0 +1,10 @@
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/rtos.o src/rtos.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/sem.o src/sem.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/pipe.o src/pipe.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/bus1553.o src/bus1553.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/flight_sw.o src/flight_sw.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/trace.o src/trace.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/scenario.o src/scenario.c
+cc -Iinclude -c -o src/switch.o src/switch.S
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -c -o src/main.o src/main.c
+cc -std=c11 -O0 -g --coverage -Wall -Wextra -Werror -D_GNU_SOURCE -Iinclude -o entornoRTOS src/rtos.o src/sem.o src/pipe.o src/bus1553.o src/flight_sw.o src/trace.o src/scenario.o src/switch.o src/main.o --coverage
